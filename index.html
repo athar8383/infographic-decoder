@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infographic Decoder — The AI Toolkit</title>
+<meta name="description" content="Upload any AI/tech infographic and get it translated into plain English, with jargon defined and claims credibility-checked.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <div class="head">
+    <button class="settings-btn" id="settingsBtn" aria-label="Settings" title="API key settings">⚙</button>
+    <div class="eyebrow"><span class="dot"></span>THE AI TOOLKIT — DECODER</div>
+    <h1>What does that AI infographic actually mean?</h1>
+    <p>Upload any AI/tech infographic screenshot. Get it translated into plain English, jargon defined, and claims checked for credibility.</p>
+  </div>
+
+  <!-- Settings panel: provider + BYOK API key -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-inner">
+      <div class="settings-title">AI Provider</div>
+      <p class="settings-sub">This tool needs your own API key to run. Your key is stored only in this browser (never sent to us or anyone but the provider you choose) and every request goes straight from your browser to their servers.</p>
+
+      <div class="field-row">
+        <label for="providerSelect">Provider</label>
+        <select id="providerSelect">
+          <option value="claude">Claude (Anthropic)</option>
+          <option value="gemini">Gemini (Google)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="apiKeyInput">API key</label>
+        <div class="key-input-wrap">
+          <input type="password" id="apiKeyInput" placeholder="Paste your API key" autocomplete="off">
+          <button class="key-toggle" id="keyToggle" type="button" aria-label="Show key">👁</button>
+        </div>
+      </div>
+
+      <div class="advanced-toggle" id="advancedToggle">Advanced: model name ▾</div>
+      <div class="field-row advanced-row" id="advancedRow" style="display:none;">
+        <label for="modelInput">Model ID</label>
+        <input type="text" id="modelInput" placeholder="model id">
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn btn-brass" id="saveKeyBtn">Save key</button>
+        <button class="btn btn-ghost" id="clearKeyBtn">Clear key</button>
+      </div>
+      <div class="key-status mono" id="keyStatus"></div>
+
+      <div class="provider-help mono" id="providerHelp"></div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="dropzone" id="dropzone">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.6"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+      <div class="dz-title">Drop an infographic image here, or click to upload</div>
+      <div class="dz-sub">PNG or JPG · <span class="mono">works best with screenshots of LinkedIn carousels & charts</span></div>
+      <input type="file" id="fileInput" accept="image/*">
+    </div>
+
+    <div class="preview-row" id="previewRow" style="display:none;">
+      <img class="preview-thumb" id="previewThumb" alt="preview">
+      <div class="preview-meta">
+        <div class="preview-name" id="previewName"></div>
+        <div class="preview-hint">Ready to decode</div>
+      </div>
+      <button class="btn btn-ghost" id="changeBtn">Change</button>
+      <button class="btn btn-brass" id="decodeBtn">Decode this →</button>
+    </div>
+
+    <div class="scan-wrap" id="scanWrap">
+      <img class="scan-img" id="scanImg" alt="scanning">
+      <div class="scan-line"></div>
+      <div class="scan-status mono" id="scanStatus">Reading the infographic…</div>
+    </div>
+
+    <div class="error-box" id="errorBox"></div>
+
+    <div class="results" id="results">
+      <div class="result-title mono" id="resultEyebrow">DECODED</div>
+      <div class="result-headline" id="resultTitle"></div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="plain">[01] Plain English</button>
+        <button class="tab" data-tab="jargon">[02] Jargon</button>
+        <button class="tab" data-tab="cred">[03] Credibility</button>
+        <button class="tab" data-tab="share">[04] Share Card</button>
+      </div>
+
+      <div class="panel active" data-panel="plain">
+        <div class="summary-text" id="summaryText"></div>
+      </div>
+
+      <div class="panel" data-panel="jargon">
+        <div class="jargon-grid" id="jargonGrid"></div>
+      </div>
+
+      <div class="panel" data-panel="cred">
+        <div class="cred-list" id="credList"></div>
+      </div>
+
+      <div class="panel" data-panel="share">
+        <div class="share-card">
+          <div class="share-eyebrow">PLAIN-ENGLISH TRANSLATION</div>
+          <div class="share-headline" id="shareHeadline"></div>
+          <div class="share-body" id="shareBody"></div>
+          <div class="share-footer">DECODED BY THE AI TOOLKIT · @AIwithAthar</div>
+        </div>
+        <div class="share-actions">
+          <button class="btn btn-brass" id="copyBtn">Copy text</button>
+        </div>
+        <div class="copy-toast" id="copyToast">Copied to clipboard.</div>
+      </div>
+
+      <div class="reset-row">
+        <button class="reset-link" id="resetBtn">↺ decode another infographic</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
